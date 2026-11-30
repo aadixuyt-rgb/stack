@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import pl.adixuyt.kitauto.PriorityItemUtil;
 
 /**
  * Skips entity interactions for priority items so the normal item-use path can run.
@@ -23,7 +24,7 @@ public abstract class EntityInteractionPriorityMixin {
             Hand hand,
             CallbackInfoReturnable<ActionResult> cir
     ) {
-        if (ItemUsePriorityMixin.kitAuto$hasPriorityItem(player, hand)) {
+        if (PriorityItemUtil.hasPriorityItem(player, hand)) {
             cir.setReturnValue(ActionResult.PASS);
         }
     }
@@ -36,7 +37,7 @@ public abstract class EntityInteractionPriorityMixin {
             Hand hand,
             CallbackInfoReturnable<ActionResult> cir
     ) {
-        if (ItemUsePriorityMixin.kitAuto$hasPriorityItem(player, hand)) {
+        if (PriorityItemUtil.hasPriorityItem(player, hand)) {
             cir.setReturnValue(ActionResult.PASS);
         }
     }

@@ -5,8 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "BeetrootSoupCooldownMixin",
-    "ItemUsePriorityMixin",
-    "EntityInteractionPriorityMixin"
+    "ItemUsePriorityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

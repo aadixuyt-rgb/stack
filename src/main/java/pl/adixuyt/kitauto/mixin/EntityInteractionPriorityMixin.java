@@ -7,6 +7,7 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.EntityHitResult;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -18,6 +19,7 @@ import pl.adixuyt.kitauto.PriorityItemUtil;
  */
 @Mixin(ClientPlayerInteractionManager.class)
 public abstract class EntityInteractionPriorityMixin {
+    @Unique
     private static boolean kitAuto$hasPriorityItemInEitherHand(PlayerEntity player) {
         return PriorityItemUtil.hasPriorityItem(player, Hand.MAIN_HAND)
                 || PriorityItemUtil.hasPriorityItem(player, Hand.OFF_HAND);

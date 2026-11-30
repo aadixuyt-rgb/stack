@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pl.adixuyt.kitauto.PriorityItemUtil;
 
 /**
- * Passes through entity interactions while beetroot soup is held so normal
- * item use can proceed instead of opening or activating the targeted entity.
+ * Passes through entity targets for priority items so normal item use can run
+ * instead of opening or activating the targeted entity.
  */
 @Mixin(ClientPlayerInteractionManager.class)
 public abstract class EntityInteractionPriorityMixin {

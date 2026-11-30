@@ -14,7 +14,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Gives stew and fire charges priority over block interactions on right-click.
+ * Skips block interactions while beetroot soup or a fire charge is held.
+ * It does not invoke item use; vanilla remains responsible for item-use rules.
  */
 @Mixin(ClientPlayerInteractionManager.class)
 public abstract class ItemUsePriorityMixin {
@@ -24,11 +25,7 @@ public abstract class ItemUsePriorityMixin {
         }
 
         ItemStack stack = player.getStackInHand(hand);
-        return stack.isOf(Items.FIRE_CHARGE)
-                || stack.isOf(Items.MUSHROOM_STEW)
-                || stack.isOf(Items.SUSPICIOUS_STEW)
-                || stack.isOf(Items.RABBIT_STEW)
-                || stack.isOf(Items.BEETROOT_SOUP);
+        return stack.isOf(Items.FIRE_CHARGE) || stack.isOf(Items.BEETROOT_SOUP);
     }
 
     @Inject(method = "interactBlock", at = @At("HEAD"), cancellable = true)

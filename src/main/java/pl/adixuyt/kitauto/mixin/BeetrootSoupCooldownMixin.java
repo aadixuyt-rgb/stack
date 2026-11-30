@@ -15,7 +15,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pl.adixuyt.kitauto.UseCooldownState;
 
 /**
- * Routes soup and Fire Charge interactions through the shared cooldown tracker.
+ * Keeps the existing Fire Charge cooldown. Beetroot Soup is intentionally
+ * not cancelled here: after block/entity targets pass through, vanilla sends
+ * the ordinary item-use request so the server can decide whether eating works.
  */
 @Mixin(ClientPlayerInteractionManager.class)
 public abstract class BeetrootSoupCooldownMixin {
@@ -26,7 +28,7 @@ public abstract class BeetrootSoupCooldownMixin {
             CallbackInfoReturnable<ActionResult> cir
     ) {
         ItemStack stack = player.getStackInHand(hand);
-        if ((stack.isOf(Items.BEETROOT_SOUP) || stack.isOf(Items.FIRE_CHARGE))
+        if (stack.isOf(Items.FIRE_CHARGE)
                 && UseCooldownState.shouldBlockUse(player, hand)) {
             cir.setReturnValue(ActionResult.FAIL);
         }

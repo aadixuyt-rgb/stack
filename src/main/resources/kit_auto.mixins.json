@@ -4,7 +4,9 @@
   "package": "pl.adixuyt.kitauto.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "BeetrootSoupCooldownMixin"
+    "BeetrootSoupCooldownMixin",
+    "ItemUsePriorityMixin",
+    "EntityInteractionPriorityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

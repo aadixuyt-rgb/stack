@@ -13,8 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pl.adixuyt.kitauto.UseCooldownState;
 
 /**
- * Applies the same one-second item-use cooldown to beetroot soup and fire
- * charges, only after block/entity target interactions have been bypassed.
+ * Applies the one-second cooldown to beetroot soup item-use attempts.
  */
 @Mixin(ClientPlayerInteractionManager.class)
 public abstract class BeetrootSoupCooldownMixin {
@@ -25,7 +24,7 @@ public abstract class BeetrootSoupCooldownMixin {
             CallbackInfoReturnable<ActionResult> cir
     ) {
         ItemStack stack = player.getStackInHand(hand);
-        if ((stack.isOf(Items.BEETROOT_SOUP) || stack.isOf(Items.FIRE_CHARGE))
+        if (stack.isOf(Items.BEETROOT_SOUP)
                 && UseCooldownState.shouldBlockUse(player, hand)) {
             cir.setReturnValue(ActionResult.FAIL);
         }

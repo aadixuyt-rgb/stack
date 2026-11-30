@@ -1,5 +1,6 @@
 package pl.adixuyt.kitauto.mixin;
 
+import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.ActionResult;
@@ -27,7 +28,7 @@ public abstract class ItemUsePriorityMixin {
 
     @Inject(method = "interactBlock", at = @At("HEAD"), cancellable = true)
     private void kitAuto$skipBlockInteraction(
-            PlayerEntity player,
+            ClientPlayerEntity player,
             Hand hand,
             BlockHitResult hitResult,
             CallbackInfoReturnable<ActionResult> cir

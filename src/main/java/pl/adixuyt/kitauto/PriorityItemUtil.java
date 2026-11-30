@@ -7,7 +7,7 @@ import net.minecraft.item.Items;
 import net.minecraft.util.Hand;
 
 /**
- * Checks whether beetroot soup should bypass right-click target interactions.
+ * Checks whether a held item should bypass right-click target interactions.
  */
 public final class PriorityItemUtil {
     private PriorityItemUtil() {
@@ -19,6 +19,7 @@ public final class PriorityItemUtil {
         }
 
         ItemStack stack = player.getStackInHand(hand);
-        return stack.isOf(Items.BEETROOT_SOUP);
+        return stack.isOf(Items.BEETROOT_SOUP)
+                || stack.isOf(Items.FIRE_CHARGE);
     }
 }

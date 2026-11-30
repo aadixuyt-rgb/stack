@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pl.adixuyt.kitauto.PriorityItemUtil;
 
 /**
- * Passes through every block interaction while beetroot soup is held.
- * Vanilla then continues to the normal item-use path.
+ * Passes through block targets for priority items. Vanilla then continues
+ * to the normal item-use path.
  */
 @Mixin(ClientPlayerInteractionManager.class)
 public abstract class ItemUsePriorityMixin {

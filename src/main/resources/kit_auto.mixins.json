@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "BeetrootSoupCooldownMixin",
+    "UseKeyReleaseMixin",
     "ClickThroughMixin",
     "ItemUsePriorityMixin",
     "EntityInteractionPriorityMixin"

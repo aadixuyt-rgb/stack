@@ -45,10 +45,15 @@ public final class UseCooldownState {
         return false;
     }
 
-    /** Called every client tick so releasing the button immediately resets the interval. */
+    /** Called every client tick as a fallback release check. */
     public static void observeRightClick(MinecraftClient client) {
         if (client == null || !client.options.useKey.isPressed()) {
-            lastAllowedUseNanos = 0L;
+            reset();
         }
+    }
+
+    /** Called directly by the key binding when right-click is released. */
+    public static void reset() {
+        lastAllowedUseNanos = 0L;
     }
 }

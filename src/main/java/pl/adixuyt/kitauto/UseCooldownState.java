@@ -4,60 +4,51 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 
 /**
- * Applies an independent one-second cooldown to beetroot soup and fire
- * charge use attempts. A blocked attempt is not sent again until its timer ends.
+ * Limits repeated Fire Charge and beetroot soup use only while right-click
+ * remains held. A release resets the shared 1.5-second interval.
  */
 public final class UseCooldownState {
-    private static final long COOLDOWN_NANOS = 1_000_000_000L;
-
-    private static long lastSoupAttemptNanos;
-    private static long lastFireChargeAttemptNanos;
+    private static final long HOLD_INTERVAL_NANOS = 1_500_000_000L;
+    private static long lastAllowedUseNanos;
 
     private UseCooldownState() {
     }
 
     /**
-     * Returns true while the held item's one-second cooldown is active.
-     * Otherwise starts that item's cooldown for this attempt.
+     * Returns true only when this is a repeated use during one continuous
+     * right-click hold and the 1.5-second interval has not elapsed.
      */
     public static boolean shouldBlockUse(PlayerEntity player, Hand hand) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (player != client.player) return false;
+
         ItemStack stack = player.getStackInHand(hand);
+        if (!stack.isOf(Items.BEETROOT_SOUP) && !stack.isOf(Items.FIRE_CHARGE)) {
+            return false;
+        }
+
+        if (!client.options.useKey.isPressed()) {
+            lastAllowedUseNanos = 0L;
+            return false;
+        }
+
         long now = System.nanoTime();
-
-        if (stack.isOf(Items.BEETROOT_SOUP)) {
-            if (isCoolingDown(lastSoupAttemptNanos, now)) {
-                return true;
-            }
-            lastSoupAttemptNanos = now;
-            return false;
+        if (lastAllowedUseNanos != 0L
+                && now - lastAllowedUseNanos < HOLD_INTERVAL_NANOS) {
+            return true;
         }
 
-        if (stack.isOf(Items.FIRE_CHARGE)) {
-            if (isCoolingDown(lastFireChargeAttemptNanos, now)) {
-                return true;
-            }
-            lastFireChargeAttemptNanos = now;
-            return false;
-        }
-
+        lastAllowedUseNanos = now;
         return false;
     }
 
-    private static boolean isCoolingDown(long lastAttemptNanos, long now) {
-        return lastAttemptNanos != 0L && now - lastAttemptNanos < COOLDOWN_NANOS;
-    }
-
-    // Cooldown starts at interactItem HEAD.
-    public static void finishUse(Hand hand, ActionResult result) {
-        // Intentionally empty.
-    }
-
-    // Moving items in the inventory is not an interaction attempt.
-    public static void observeInventory(MinecraftClient client) {
-        // Intentionally empty.
+    /** Called every client tick so releasing the button immediately resets the interval. */
+    public static void observeRightClick(MinecraftClient client) {
+        if (client == null || !client.options.useKey.isPressed()) {
+            lastAllowedUseNanos = 0L;
+        }
     }
 }

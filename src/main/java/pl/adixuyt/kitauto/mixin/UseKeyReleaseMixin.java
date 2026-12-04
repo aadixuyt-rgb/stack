@@ -8,15 +8,20 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import pl.adixuyt.kitauto.UseCooldownState;
 
-/** Resets the hold interval on the exact release event, including quick clicks. */
+/**
+ * Uses actual mouse/key state transitions, so clicks shorter than one game
+ * tick still reset the held-use interval correctly.
+ */
 @Mixin(KeyBinding.class)
 public abstract class UseKeyReleaseMixin {
     @Inject(method = "setPressed", at = @At("HEAD"))
-    private void kitAuto$resetOnUseKeyRelease(boolean pressed, CallbackInfo ci) {
-        if (pressed) return;
-
+    private void kitAuto$resetOnUseKeyStateChange(boolean pressed, CallbackInfo ci) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if ((Object) this == client.options.useKey) {
+        KeyBinding binding = (KeyBinding) (Object) this;
+
+        if (client.options != null
+                && binding == client.options.useKey
+                && binding.isPressed() != pressed) {
             UseCooldownState.reset();
         }
     }

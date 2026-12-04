@@ -13,13 +13,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pl.adixuyt.kitauto.UseCooldownState;
 
 /**
- * Applies the same one-second cooldown to soup and fire charge item-use
- * attempts. The item-use path is reached after priority target bypass.
+ * Applies the shared hold-only interval to soup and fire charge item-use
+ * requests. Releasing right-click resets the interval.
  */
 @Mixin(ClientPlayerInteractionManager.class)
 public abstract class BeetrootSoupCooldownMixin {
     @Inject(method = "interactItem", at = @At("HEAD"), cancellable = true)
-    private void kitAuto$checkItemUse(
+    private void kitAuto$checkHeldUse(
             PlayerEntity player,
             Hand hand,
             CallbackInfoReturnable<ActionResult> cir
@@ -29,14 +29,5 @@ public abstract class BeetrootSoupCooldownMixin {
                 && UseCooldownState.shouldBlockUse(player, hand)) {
             cir.setReturnValue(ActionResult.FAIL);
         }
-    }
-
-    @Inject(method = "interactItem", at = @At("RETURN"))
-    private void kitAuto$finishItemUse(
-            PlayerEntity player,
-            Hand hand,
-            CallbackInfoReturnable<ActionResult> cir
-    ) {
-        UseCooldownState.finishUse(hand, cir.getReturnValue());
     }
 }

@@ -39,7 +39,10 @@ public abstract class ClickThroughMixin {
         ci.cancel();
         if (client.interactionManager.isBreakingBlock()) return;
 
-        itemUseCooldown = 4;
+        // Do not impose a separate tap cooldown here. Individual taps after
+        // releasing right-click are allowed immediately; the shared state
+        // limits only repeated uses during one continuous hold.
+        itemUseCooldown = 0;
         client.interactionManager.interactItem(player, hand);
     }
 }

@@ -8,8 +8,7 @@
     "UseKeyReleaseMixin",
     "ClickThroughMixin",
     "ItemUsePriorityMixin",
-    "EntityInteractionPriorityMixin",
-    "IronAxePlayerHitboxMixin"
+    "EntityInteractionPriorityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

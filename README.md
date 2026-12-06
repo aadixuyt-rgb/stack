@@ -10,6 +10,7 @@ Client-side mod for Minecraft Java 1.21.4 + Fabric.
 - W pierwszym GUI szuka dokładnie **szarego shulkera** i klika go zwykłym kliknięciem (PICKUP).
 - W kolejnym GUI przenosi wybrane Ender Pearls i Enchanted Golden Apples do ekwipunku przez QUICK_MOVE (odpowiednik Shift + klik).
 - Po odebraniu nagród zamyka końcowe GUI.
+- Z żelazną siekierą w ręce celownik ignoruje graczy (nie da się ich trafić ani kliknąć); bloki i moby działają normalnie. Bez siekiery wszystko działa jak wcześniej.
 
 ## Budowanie
 Wymagane: Java 21 i Gradle.

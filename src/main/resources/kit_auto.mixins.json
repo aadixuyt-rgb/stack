@@ -8,7 +8,8 @@
     "UseKeyReleaseMixin",
     "ClickThroughMixin",
     "ItemUsePriorityMixin",
-    "EntityInteractionPriorityMixin"
+    "EntityInteractionPriorityMixin",
+    "IgnorePlayersWithAxeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

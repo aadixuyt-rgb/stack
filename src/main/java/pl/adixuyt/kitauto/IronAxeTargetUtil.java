@@ -5,7 +5,8 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileUtil;
-import net.minecraft.item.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.EntityHitResult;
@@ -16,17 +17,19 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 
 /**
- * With an iron axe in hand, other players are ignored by the crosshair: a
+ * With any axe in hand, other players are ignored by the crosshair: a
  * player hit is replaced by what is behind them (a block, or a non-player
- * entity). Without an iron axe nothing changes.
+ * entity). Without an axe nothing changes.
  */
 public final class IronAxeTargetUtil {
     private IronAxeTargetUtil() {
     }
 
-    public static boolean holdingIronAxe(PlayerEntity player) {
-        return player.getStackInHand(Hand.MAIN_HAND).isOf(Items.IRON_AXE)
-                || player.getStackInHand(Hand.OFF_HAND).isOf(Items.IRON_AXE);
+    /** Like Web Guard does for pickaxes: any axe (item tag), in either hand. */
+    public static boolean holdingAxe(PlayerEntity player) {
+        ItemStack main = player.getStackInHand(Hand.MAIN_HAND);
+        ItemStack off = player.getStackInHand(Hand.OFF_HAND);
+        return main.isIn(ItemTags.AXES) || off.isIn(ItemTags.AXES);
     }
 
     /** Replaces a player under the crosshair with whatever lies behind it. */
@@ -39,7 +42,7 @@ public final class IronAxeTargetUtil {
                 || !(hit.getEntity() instanceof PlayerEntity)) {
             return;
         }
-        if (!holdingIronAxe(player)) return;
+        if (!holdingAxe(player)) return;
 
         double blockRange = player.getBlockInteractionRange();
         double entityRange = player.getEntityInteractionRange();

@@ -13,7 +13,7 @@ import pl.adixuyt.kitauto.IronAxeTargetUtil;
  * attacking also go past players with an iron axe, whatever updated the
  * crosshair target before.
  */
-@Mixin(MinecraftClient.class)
+@Mixin(value = MinecraftClient.class, priority = 2000)
 public abstract class IronAxeClickMixin {
     @Inject(method = "doAttack", at = @At("HEAD"), require = 0)
     private void kitAuto$retargetOnAttack(CallbackInfoReturnable<Boolean> cir) {

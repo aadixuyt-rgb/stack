@@ -10,7 +10,7 @@ Client-side mod for Minecraft Java 1.21.4 + Fabric.
 - W pierwszym GUI szuka dokładnie **szarego shulkera** i klika go zwykłym kliknięciem (PICKUP).
 - W kolejnym GUI przenosi wybrane Ender Pearls i Enchanted Golden Apples do ekwipunku przez QUICK_MOVE (odpowiednik Shift + klik).
 - Po odebraniu nagród zamyka końcowe GUI.
-- Z zaklętym złotym jabłkiem, perłą endu, zupą z buraków lub fire chargem w ręce prawy klik zawsze używa przedmiotu (je / rzuca), a nie otwiera tabliczek, wagoników z piecem, skrzyń itp.
+- Z zaklętym złotym jabłkiem w ręce prawy klik zawsze je, a z perłą endu zawsze rzuca (zupa z buraków i fire charge działają tak samo).
 - Z żelazną siekierą w ręce celownik ignoruje graczy (nie da się ich trafić ani kliknąć); bloki i moby działają normalnie. Bez siekiery wszystko działa jak wcześniej.
 
 ## Budowanie

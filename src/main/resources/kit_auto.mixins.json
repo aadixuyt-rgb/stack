@@ -9,7 +9,8 @@
     "ClickThroughMixin",
     "ItemUsePriorityMixin",
     "EntityInteractionPriorityMixin",
-    "IgnorePlayersWithAxeMixin"
+    "IgnorePlayersWithAxeMixin",
+    "IronAxeClickMixin"
   ],
   "injectors": {
     "defaultRequire": 1

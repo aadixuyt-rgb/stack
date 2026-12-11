@@ -7,22 +7,35 @@ import net.minecraft.item.Items;
 import net.minecraft.util.Hand;
 
 /**
- * Checks whether a held item should bypass right-click target interactions.
+ * Checks which held items should take priority over normal right-click targets.
  */
 public final class PriorityItemUtil {
     private PriorityItemUtil() {
     }
 
-    public static boolean hasPriorityItem(PlayerEntity player, Hand hand) {
+    private static ItemStack getLocalPlayerStack(PlayerEntity player, Hand hand) {
         if (player == null || player != MinecraftClient.getInstance().player) {
-            return false;
+            return ItemStack.EMPTY;
         }
+        return player.getStackInHand(hand);
+    }
 
-        ItemStack stack = player.getStackInHand(hand);
-        return stack.isOf(Items.BEETROOT_SOUP)
-                || stack.isOf(Items.FIRE_CHARGE)
-                || stack.isOf(Items.GOLDEN_APPLE)
+    /** Existing click-through behavior for soup and fire charges. */
+    public static boolean hasLegacyPriorityItem(PlayerEntity player, Hand hand) {
+        ItemStack stack = getLocalPlayerStack(player, hand);
+        return stack.isOf(Items.BEETROOT_SOUP) || stack.isOf(Items.FIRE_CHARGE);
+    }
+
+    /** Items that should be used instead of toggling a lever. */
+    public static boolean hasLeverPriorityItem(PlayerEntity player, Hand hand) {
+        ItemStack stack = getLocalPlayerStack(player, hand);
+        return stack.isOf(Items.GOLDEN_APPLE)
                 || stack.isOf(Items.ENCHANTED_GOLDEN_APPLE)
                 || stack.isOf(Items.ENDER_PEARL);
+    }
+
+    /** Combined check retained for callers that need either priority group. */
+    public static boolean hasPriorityItem(PlayerEntity player, Hand hand) {
+        return hasLegacyPriorityItem(player, hand) || hasLeverPriorityItem(player, hand);
     }
 }

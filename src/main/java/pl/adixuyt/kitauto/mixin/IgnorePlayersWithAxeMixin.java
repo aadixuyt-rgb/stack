@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import pl.adixuyt.kitauto.IronAxeTargetUtil;
+import pl.adixuyt.kitauto.TargetOverrides;
 
 /**
  * Re-targets past players right after vanilla picks the crosshair target.
@@ -17,6 +17,6 @@ import pl.adixuyt.kitauto.IronAxeTargetUtil;
 public abstract class IgnorePlayersWithAxeMixin {
     @Inject(method = "updateCrosshairTarget", at = @At("RETURN"))
     private void kitAuto$ignorePlayersWithIronAxe(float tickDelta, CallbackInfo ci) {
-        IronAxeTargetUtil.apply(MinecraftClient.getInstance(), tickDelta);
+        TargetOverrides.apply(MinecraftClient.getInstance(), tickDelta);
     }
 }

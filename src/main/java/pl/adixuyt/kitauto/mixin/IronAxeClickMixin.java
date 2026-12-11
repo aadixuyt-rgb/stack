@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import pl.adixuyt.kitauto.IronAxeTargetUtil;
+import pl.adixuyt.kitauto.TargetOverrides;
 
 /**
  * Checks the target once more at the moment of a click, so mining and
@@ -17,11 +17,11 @@ import pl.adixuyt.kitauto.IronAxeTargetUtil;
 public abstract class IronAxeClickMixin {
     @Inject(method = "doAttack", at = @At("HEAD"), require = 0)
     private void kitAuto$retargetOnAttack(CallbackInfoReturnable<Boolean> cir) {
-        IronAxeTargetUtil.apply((MinecraftClient) (Object) this, 1.0F);
+        TargetOverrides.apply((MinecraftClient) (Object) this, 1.0F);
     }
 
     @Inject(method = "handleBlockBreaking", at = @At("HEAD"), require = 0)
     private void kitAuto$retargetOnBreaking(boolean breaking, CallbackInfo ci) {
-        if (breaking) IronAxeTargetUtil.apply((MinecraftClient) (Object) this, 1.0F);
+        if (breaking) TargetOverrides.apply((MinecraftClient) (Object) this, 1.0F);
     }
 }

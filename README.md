@@ -11,6 +11,7 @@ Client-side mod for Minecraft Java 1.21.4 + Fabric.
 - W kolejnym GUI przenosi wybrane Ender Pearls i Enchanted Golden Apples do ekwipunku przez QUICK_MOVE (odpowiednik Shift + klik).
 - Po odebraniu nagród zamyka końcowe GUI.
 - Z zaklętym złotym jabłkiem w ręce prawy klik zawsze je, a z perłą endu zawsze rzuca (zupa z buraków i fire charge działają tak samo).
+- Z diamentowym lub netherytowym mieczem w ręce celownik przechodzi przez dźwignie, tabliczki, sztandary i wagoniki i trafia w to, co za nimi (gracz, mob, zwykły blok). Z jabłkiem lub perłą w ręce dźwignia się nie przestawia, tylko jesz / rzucasz. Reszta działa normalnie.
 - Z żelazną siekierą w ręce (tylko żelazną, złota i inne nie) celownik ignoruje graczy (nie da się ich trafić ani kliknąć); bloki i moby działają normalnie. Bez siekiery wszystko działa jak wcześniej.
 
 ## Budowanie

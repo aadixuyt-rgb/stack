@@ -21,6 +21,7 @@ public final class PriorityItemUtil {
         ItemStack stack = player.getStackInHand(hand);
         return stack.isOf(Items.BEETROOT_SOUP)
                 || stack.isOf(Items.FIRE_CHARGE)
+                || stack.isOf(Items.GOLDEN_APPLE)
                 || stack.isOf(Items.ENCHANTED_GOLDEN_APPLE)
                 || stack.isOf(Items.ENDER_PEARL);
     }

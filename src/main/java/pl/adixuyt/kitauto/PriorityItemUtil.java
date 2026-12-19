@@ -26,16 +26,18 @@ public final class PriorityItemUtil {
         return stack.isOf(Items.BEETROOT_SOUP) || stack.isOf(Items.FIRE_CHARGE);
     }
 
-    /** Items that should be used instead of toggling a lever. */
-    public static boolean hasLeverPriorityItem(PlayerEntity player, Hand hand) {
+    /**
+     * Enchanted golden apples and ender pearls are always used on right-click,
+     * regardless of whether the crosshair points at a block or an entity.
+     */
+    public static boolean hasUsePriorityItem(PlayerEntity player, Hand hand) {
         ItemStack stack = getLocalPlayerStack(player, hand);
-        return stack.isOf(Items.GOLDEN_APPLE)
-                || stack.isOf(Items.ENCHANTED_GOLDEN_APPLE)
+        return stack.isOf(Items.ENCHANTED_GOLDEN_APPLE)
                 || stack.isOf(Items.ENDER_PEARL);
     }
 
     /** Combined check retained for callers that need either priority group. */
     public static boolean hasPriorityItem(PlayerEntity player, Hand hand) {
-        return hasLegacyPriorityItem(player, hand) || hasLeverPriorityItem(player, hand);
+        return hasLegacyPriorityItem(player, hand) || hasUsePriorityItem(player, hand);
     }
 }

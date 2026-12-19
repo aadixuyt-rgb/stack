@@ -1,6 +1,5 @@
 package pl.adixuyt.kitauto.mixin;
 
-import net.minecraft.block.Blocks;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
 import net.minecraft.entity.player.PlayerEntity;
@@ -15,21 +14,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pl.adixuyt.kitauto.PriorityItemUtil;
 
 /**
- * Soup and fire charges keep their existing click-through behavior.
- * Golden apples and ender pearls bypass only a targeted lever.
+ * Priority consumables skip the targeted block interaction so the game can
+ * perform the item's normal use action instead.
  */
 @Mixin(ClientPlayerInteractionManager.class)
 public abstract class ItemUsePriorityMixin {
     @Unique
-    private static boolean kitAuto$hasLegacyPriorityItem(PlayerEntity player) {
+    private static boolean kitAuto$hasPriorityItem(PlayerEntity player) {
         return PriorityItemUtil.hasLegacyPriorityItem(player, Hand.MAIN_HAND)
-                || PriorityItemUtil.hasLegacyPriorityItem(player, Hand.OFF_HAND);
-    }
-
-    @Unique
-    private static boolean kitAuto$hasLeverPriorityItem(PlayerEntity player) {
-        return PriorityItemUtil.hasLeverPriorityItem(player, Hand.MAIN_HAND)
-                || PriorityItemUtil.hasLeverPriorityItem(player, Hand.OFF_HAND);
+                || PriorityItemUtil.hasLegacyPriorityItem(player, Hand.OFF_HAND)
+                || PriorityItemUtil.hasUsePriorityItem(player, Hand.MAIN_HAND)
+                || PriorityItemUtil.hasUsePriorityItem(player, Hand.OFF_HAND);
     }
 
     @Inject(method = "interactBlock", at = @At("HEAD"), cancellable = true)
@@ -39,12 +34,7 @@ public abstract class ItemUsePriorityMixin {
             BlockHitResult hitResult,
             CallbackInfoReturnable<ActionResult> cir
     ) {
-        boolean isLever = player.getWorld()
-                .getBlockState(hitResult.getBlockPos())
-                .isOf(Blocks.LEVER);
-
-        if (kitAuto$hasLegacyPriorityItem(player)
-                || (isLever && kitAuto$hasLeverPriorityItem(player))) {
+        if (kitAuto$hasPriorityItem(player)) {
             cir.setReturnValue(ActionResult.PASS);
         }
     }

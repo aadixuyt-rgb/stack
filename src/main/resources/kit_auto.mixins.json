@@ -10,7 +10,8 @@
     "ItemUsePriorityMixin",
     "EntityInteractionPriorityMixin",
     "IgnorePlayersWithAxeMixin",
-    "IronAxeClickMixin"
+    "IronAxeClickMixin",
+    "AntiSwapMixin"
   ],
   "injectors": {
     "defaultRequire": 1

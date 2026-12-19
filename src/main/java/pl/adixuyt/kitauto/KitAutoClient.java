@@ -34,6 +34,8 @@ public class KitAutoClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        AntiSwapFeature.initialize();
+
         toggleKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.kit_auto.toggle",
                 InputUtil.Type.KEYSYM,

@@ -13,13 +13,18 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pl.adixuyt.kitauto.PriorityItemUtil;
 
-/** Existing soup and fire-charge behavior: skip entity interactions. */
+/**
+ * Priority consumables skip entity interaction (for example opening a
+ * minecart screen); the normal item-use action is handled by ClickThroughMixin.
+ */
 @Mixin(ClientPlayerInteractionManager.class)
 public abstract class EntityInteractionPriorityMixin {
     @Unique
-    private static boolean kitAuto$hasLegacyPriorityItem(PlayerEntity player) {
+    private static boolean kitAuto$hasPriorityItem(PlayerEntity player) {
         return PriorityItemUtil.hasLegacyPriorityItem(player, Hand.MAIN_HAND)
-                || PriorityItemUtil.hasLegacyPriorityItem(player, Hand.OFF_HAND);
+                || PriorityItemUtil.hasLegacyPriorityItem(player, Hand.OFF_HAND)
+                || PriorityItemUtil.hasUsePriorityItem(player, Hand.MAIN_HAND)
+                || PriorityItemUtil.hasUsePriorityItem(player, Hand.OFF_HAND);
     }
 
     @Inject(method = "interactEntityAtLocation", at = @At("HEAD"), cancellable = true)
@@ -30,7 +35,7 @@ public abstract class EntityInteractionPriorityMixin {
             Hand hand,
             CallbackInfoReturnable<ActionResult> cir
     ) {
-        if (kitAuto$hasLegacyPriorityItem(player)) {
+        if (kitAuto$hasPriorityItem(player)) {
             cir.setReturnValue(ActionResult.PASS);
         }
     }
@@ -42,7 +47,7 @@ public abstract class EntityInteractionPriorityMixin {
             Hand hand,
             CallbackInfoReturnable<ActionResult> cir
     ) {
-        if (kitAuto$hasLegacyPriorityItem(player)) {
+        if (kitAuto$hasPriorityItem(player)) {
             cir.setReturnValue(ActionResult.PASS);
         }
     }

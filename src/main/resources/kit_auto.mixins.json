@@ -11,7 +11,8 @@
     "EntityInteractionPriorityMixin",
     "IgnorePlayersWithAxeMixin",
     "IronAxeClickMixin",
-    "AntiSwapMixin"
+    "AntiSwapMixin",
+    "AntiSwapWorldMixin"
   ],
   "injectors": {
     "defaultRequire": 1
